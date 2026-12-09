@@ -1,79 +1,27 @@
 # AI Ready Data Tool
 
-أداة بسيطة لمعالجة ملفات CSV وتجهيز البيانات للتحليل أو الاستخدام مع تطبيقات الذكاء الاصطناعي.
+A Python demo that validates a small, bundled synthetic sales CSV. The fixture was written for this repository and contains invented values.
 
-## المزايا
+## Run the demo
 
-- قراءة ملفات CSV وتحليل بنيتها.
-- معالجة القيم المفقودة وفق إعدادات قابلة للتخصيص.
-- اختبارات تلقائية للوظائف الأساسية.
-- إعدادات واضحة عبر ملف `config.yaml`.
+From the repository root, run with Python 3.10 or later:
 
-## المتطلبات
-
-- Python 3.10 أو أحدث.
-- pip.
-
-## التثبيت
-
-```bash
-git clone https://github.com/tahadeab-ai/ai-ready-data-tool.git
-cd ai-ready-data-tool
-python -m venv .venv
+```sh
+python clean.py
 ```
 
-فعّل البيئة الافتراضية:
-
-```bash
-# Windows
-.venv\\Scripts\\activate
-
-# macOS / Linux
-source .venv/bin/activate
-```
-
-ثم ثبّت الاعتماديات:
-
-```bash
-pip install -r requirements.txt
-```
-
-## الاستخدام
-
-راجع `config.yaml` لتحديد إعدادات معالجة البيانات، ثم شغّل الأداة من نقطة الدخول الموجودة في المشروع.
-
-مثال عام:
-
-```bash
-python -m src.main --help
-```
-
-> إذا كان اسم نقطة الدخول مختلفًا في نسختك المحلية، استخدم ملف التشغيل الموثق داخل المشروع.
-
-## الاختبارات
-
-```bash
-python -m pytest -q
-```
-
-## هيكل المشروع
+Expected output:
 
 ```text
-ai-ready-data-tool/
-├── src/             # منطق معالجة البيانات
-├── tests/           # الاختبارات
-├── config.yaml      # إعدادات المعالجة
-├── requirements.txt # الاعتماديات
-└── README.md
+Validated synthetic CSV: 3 rows, 3 columns.
 ```
 
-## المساهمة
+The validator checks CSV syntax, requires non-empty column names that remain unique after normalization, and checks that each record has the same number of fields as the header. Empty field values are allowed. Validation failures return a nonzero exit code. The command reads the bundled fixture and reports aggregate counts. It accepts no dataset path and writes no output files. The legacy `config.yaml` is unused by the demo.
 
-1. أنشئ فرعًا جديدًا للميزة أو الإصلاح.
-2. أضف اختبارًا مناسبًا.
-3. شغّل الاختبارات قبل فتح Pull Request.
-4. اشرح التغيير بوضوح في وصف الطلب.
+## Run the tests
 
-## الترخيص
+```sh
+python -m unittest discover -s test -v
+```
 
-راجع ملف `LICENSE` لمعرفة شروط الاستخدام.
+The demo and tests use only the Python standard library.
