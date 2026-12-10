@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - RIGHTS.md
       - clean.py
       - fixtures/synthetic_sales.csv
       - 'test/**'
