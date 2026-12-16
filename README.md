@@ -1,6 +1,12 @@
 # AI Ready Data Tool
 
+[![Python](https://img.shields.io/badge/Python-306998?style=flat-square&logo=python&logoColor=white)](https://docs.python.org/3/)
+
 A Python demo that validates a small, bundled synthetic sales CSV. The fixture was written for this repository and contains invented values.
+
+The [Python 3.12 synthetic CSV checks](https://github.com/tahadeab-ai/ai-ready-data-tool/actions/runs/48598612494/job/149338190641) passed on PR #8. The workflow runs on pull requests that change its listed paths, not on README-only changes.
+
+See [rights and attribution](RIGHTS.md) for contributor credit and the repository's reuse limits.
 
 ## Run the demo
 
