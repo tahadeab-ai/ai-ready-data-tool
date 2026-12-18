@@ -7,6 +7,9 @@ from shutil import copyfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+import clean
 
 
 class SyntheticCsvCliTests(unittest.TestCase):
@@ -54,3 +57,17 @@ class SyntheticCsvCliTests(unittest.TestCase):
                     self.assertIn(message, result.stderr)
                     self.assertNotIn("DO_NOT_PRINT", result.stderr)
             self.assertEqual({path.name for path in root.iterdir()}, {"clean.py", "fixtures"})
+
+    def test_rejects_oversized_csv_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            csv_path = Path(directory) / "large.csv"
+            csv_path.write_text("a,b\n1,2\n3,4\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "exceeds maximum allowed size"):
+                clean.read_rows(csv_path, max_file_size_bytes=5)
+
+    def test_rejects_excessive_row_count(self):
+        with tempfile.TemporaryDirectory() as directory:
+            csv_path = Path(directory) / "many_rows.csv"
+            csv_path.write_text("a,b\n1,2\n3,4\n5,6\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "exceeds maximum allowed row count"):
+                clean.read_rows(csv_path, max_rows=2)
